@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "T24 Mock API - InstantUpdate",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://your-app.onrender.com", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. AddNewCI",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/v1/InstantUpdate/AddNewCI",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accept\": true,\n  \"accountInformation\": {\n    \"accountNumber\": \"100000304\",\n    \"issuedDate\": \"26/04/2026\",\n    \"productType\": \"CDL\",\n    \"productLimit\": 17000.0,\n    \"salaryAssigned\": \"Y\",\n    \"productStatus\": \"A\",\n    \"installmentAmount\": 1500.0,\n    \"paymentFrequency\": \"M\",\n    \"securityType\": \"CA\",\n    \"downPayment\": 0.0,\n    \"balloonPayment\": 0.0,\n    \"dispensedAmount\": 0.0,\n    \"maxInstallmentAmount\": 1535.37,\n    \"subProductType\": \"MURB\",\n    \"numberOfInstallments\": 12,\n    \"productExpiryDate\": \"26/04/2027\"\n  },\n  \"currentCycleDate\": \"26/04/2026\",\n  \"lastAmountPaid\": 0.0,\n  \"currentCycleStatus\": \"0\",\n  \"outstandingBalance\": 0.0,\n  \"pastDueBalance\": 0.0,\n  \"asOfDate\": \"26/04/2026\",\n  \"consumerInformation\": [\n    {\n      \"identityInfo\": {\n        \"idType\": 1,\n        \"idNumber\": \"1721075412\"\n      },\n      \"applicantType\": \"P\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "2. MaintainAccountCycles",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/v1/InstantUpdate/maintainaccountcycles",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accept\": true,\n  \"accountInformation\": {\n    \"accountNumber\": \"100000304\",\n    \"issuedDate\": \"26/04/2026\",\n    \"productType\": \"CDL\",\n    \"productStatus\": \"A\",\n    \"paymentFrequency\": \"M\",\n    \"salaryAssigned\": \"Y\",\n    \"securityType\": \"CA\",\n    \"subProductType\": \"MURB\"\n  },\n  \"currentCycleDate\": \"26/04/2026\",\n  \"currentCycleStatus\": \"0\",\n  \"outstandingBalance\": 9999999999999.99,\n  \"pastDueBalance\": 9999999999999.99,\n  \"asOfDate\": \"26/04/2026\",\n  \"consumerInformation\": [\n    {\n      \"identityInfo\": {\n        \"idType\": 1,\n        \"idNumber\": \"1721075412\"\n      },\n      \"applicantType\": \"P\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "3. DefaultingAccount",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/v1/InstantUpdate/defaultingaccount",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accept\": true,\n  \"accountInformation\": {\n    \"accountNumber\": \"1000003804\",\n    \"productType\": \"CDL\",\n    \"productStatus\": \"W\",\n    \"subProductType\": \"MURB\"\n  },\n  \"currentCycleDate\": \"27/05/2026\",\n  \"currentCycleStatus\": \"1\",\n  \"outstandingBalance\": 9999999999999.99,\n  \"pastDueBalance\": 9999999999999.99,\n  \"asOfDate\": \"28/05/2026\",\n  \"consumerInformation\": [\n    {\n      \"identityInfo\": {\n        \"idType\": 1,\n        \"idNumber\": \"1721075412\"\n      }\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "4. UpdateDefault",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/v1/InstantUpdate/updatedefault",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accept\": true,\n  \"identityInfo\": {\n    \"idType\": 1,\n    \"idNumber\": \"1721075412\"\n  },\n  \"accountNumber\": \"1000003804\",\n  \"productType\": \"CDL\",\n  \"defaultStatus\": \"OS\",\n  \"defaultDate\": \"26/04/2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. SettleDefault",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/v1/InstantUpdate/settledefault",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accept\": true,\n  \"identityInfo\": {\n    \"idType\": 1,\n    \"idNumber\": \"1721075412\"\n  },\n  \"accountNumber\": \"1000003804\",\n  \"productType\": \"CDL\",\n  \"defaultStatus\": \"FS\",\n  \"defaultDate\": \"26/04/2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. CloseAccount",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/v1/InstantUpdate/closeaccount",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accept\": true,\n  \"accountInformation\": {\n    \"accountNumber\": \"1000003804\",\n    \"productType\": \"CDL\",\n    \"productStatus\": \"C\",\n    \"subProductType\": \"MURB\"\n  },\n  \"currentCycleDate\": \"26/04/2026\",\n  \"currentCycleStatus\": \"C\",\n  \"outstandingBalance\": 0,\n  \"asOfDate\": \"26/04/2026\",\n  \"consumerInformation\": [\n    {\n      \"identityInfo\": {\n        \"idType\": 1,\n        \"idNumber\": \"1721075412\"\n      },\n      \"applicantType\": \"P\"\n    }\n  ]\n}"
+        }
+      }
+    }
+  ]
+}
